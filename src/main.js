@@ -1,61 +1,3 @@
-const ventures = [
-  {
-    name: "Virtumarc",
-    focus: "Managed IT Services",
-    role: "Co-Founder & Chief Executive Officer",
-    description:
-      "Managed IT, managed compliance, cybersecurity, and technology consulting for organizations that need dependable operations and frameworks such as NIST 800-171, CMMC, SOC 2, HIPAA, PCI-DSS, and ISO 27001 treated seriously.",
-    link: "https://virtumarc.com"
-  },
-  {
-    name: "Virtumarc Government",
-    focus: "Government Technology",
-    role: "Co-Founder & Chief Executive Officer",
-    description:
-      "Vertically integrated technology support for the federal government and government contracting community, built around compliance awareness, contract performance, and long-term public-sector execution.",
-    link: "https://virtumarcgov.com"
-  },
-  {
-    name: "Atlas Voice Systems",
-    focus: "Voice and Communications",
-    role: "Founder & Managing Member",
-    description:
-      "Communications solutions for teams that need reliable voice systems, clean implementation, and guidance through the messy middle of telephony modernization.",
-    link: "https://atlasvoicesystems.com"
-  },
-  {
-    name: "My Virtual Hero",
-    focus: "Digital Operations and Support",
-    role: "Co-Founder & Managing Director",
-    description:
-      "A venture designed around practical support, modern workflows, and the systems small teams need to move faster without losing quality or personal service.",
-    link: "https://myvirtualhero.com"
-  },
-  {
-    name: "GDX Development",
-    focus: "Product and Technical Strategy",
-    role: "Chief Technology Officer & Advisory",
-    description:
-      "A Chief Technology Officer and advisory role supporting technology implementation, product efforts, infrastructure planning, bespoke communications, and visualization work connected to national defense initiatives.",
-    link: "https://gdxdevelopment.com"
-  },
-  {
-    name: "Epolita",
-    focus: "Shared Services and Venture Support",
-    role: "Co-Founder & Managing Member",
-    description:
-      "A shared services company supporting James's ventures with operating infrastructure, administrative systems, internal coordination, and the back-office discipline that helps the portfolio move cleanly.",
-    link: "https://epolita.com"
-  }
-];
-
-const highlights = [
-  "Builds and scales technology companies for enterprise value and buyer readiness",
-  "Operator across managed IT, federal programs, software, VoIP, and compliance",
-  "Experience with NIST, CMMC, SOC 2, HIPAA, PCI-DSS, ISO 27001, and FedRAMP environments",
-  "Rotary, civic, and nonprofit leadership across the Greater Tampa Bay region"
-];
-
 const journey = [
   {
     year: "Operator",
@@ -123,29 +65,6 @@ function iconArrow() {
   `;
 }
 
-function iconSpark() {
-  return `
-    <svg aria-hidden="true" viewBox="0 0 24 24" class="icon">
-      <path d="M12 2v4"></path>
-      <path d="M12 18v4"></path>
-      <path d="m4.93 4.93 2.83 2.83"></path>
-      <path d="m16.24 16.24 2.83 2.83"></path>
-      <path d="M2 12h4"></path>
-      <path d="M18 12h4"></path>
-      <path d="m4.93 19.07 2.83-2.83"></path>
-      <path d="m16.24 7.76 2.83-2.83"></path>
-    </svg>
-  `;
-}
-
-function iconChevronLeft() {
-  return `
-    <svg aria-hidden="true" viewBox="0 0 24 24" class="icon">
-      <path d="m15 18-6-6 6-6"></path>
-    </svg>
-  `;
-}
-
 function sectionHeader(eyebrow, title, body, titleId) {
   return `
     <div class="section-header reveal">
@@ -153,73 +72,6 @@ function sectionHeader(eyebrow, title, body, titleId) {
       <h2 id="${titleId}">${title}</h2>
       <p>${body}</p>
     </div>
-  `;
-}
-
-function hero() {
-  return `
-    <section class="hero section" id="home" aria-labelledby="hero-title">
-      <div class="hero-grid">
-        <div class="hero-copy reveal">
-          <span class="eyebrow">${iconSpark()} jamesmarkley.com</span>
-          <h1 id="hero-title">James Markley</h1>
-          <p class="positioning">Technology Executive, Strategic Advisor, and Entrepreneur</p>
-          <p class="hero-intro">
-            Building, scaling, and positioning technology companies across managed IT, federal programs,
-            software, VoIP, compliance, and shared services with a calm operator's discipline.
-          </p>
-          <div class="hero-actions" aria-label="Primary actions">
-            <a class="button primary" href="#contact">Schedule a Meeting ${iconArrow()}</a>
-            <a class="button secondary" href="#ventures">Explore Ventures</a>
-          </div>
-        </div>
-
-        <div class="hero-visual reveal" aria-label="James Markley headshot and venture command panel">
-          <div class="orbital-ring ring-one"></div>
-          <div class="orbital-ring ring-two"></div>
-          <div class="portrait-card">
-            <div class="portrait-placeholder">
-              <img
-                src="./assets/james-markley-headshot.png"
-                alt="James Markley professional headshot"
-                width="1536"
-                height="1024"
-                fetchpriority="high"
-                decoding="async"
-              />
-            </div>
-          </div>
-          <div class="command-panel">
-            <div class="panel-topline">
-              <span>Operating Scope</span>
-              <span>Live Portfolio</span>
-            </div>
-            <div class="signal-bar" aria-hidden="true">
-              <span></span>
-            </div>
-            <ul>
-              <li><span>Managed IT</span><strong>Virtumarc</strong></li>
-              <li><span>Public Sector</span><strong>Virtumarc Government</strong></li>
-              <li><span>Communications</span><strong>Atlas Voice Systems</strong></li>
-              <li><span>Digital Support</span><strong>My Virtual Hero</strong></li>
-              <li><span>Technical Strategy</span><strong>GDX Development</strong></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-      <div class="hero-highlights reveal">
-        ${highlights
-          .map(
-            (item) => `
-              <article>
-                <span></span>
-                <p>${item}</p>
-              </article>
-            `
-          )
-          .join("")}
-      </div>
-    </section>
   `;
 }
 
@@ -245,10 +97,10 @@ function about() {
             performance, and the operating systems that help companies scale without losing trust.
           </p>
           <p>
-            Across Virtumarc, Virtumarc Government, Atlas Voice Systems, My Virtual Hero, GDX
-            Development, and Epolita's shared services support, James brings a grounded leadership
-            style: direct, prepared, commercially aware, and focused on outcomes that hold up in the
-            real world.
+            As founder of Castilix, James draws on experience in secure communications and federal IT.
+            In 2021, at Data-Tech, he led IT integration and compliance management during a federal
+            assessment that found 108 of 110 NIST SP 800-171 requirements met.
+            <a class="text-link" href="https://castilix.com/about/james-markley/">Read his Castilix founder profile</a>.
           </p>
         </div>
         <div class="journey reveal">
@@ -262,70 +114,6 @@ function about() {
                     <p>${item.body}</p>
                   </div>
                 </article>
-              `
-            )
-            .join("")}
-        </div>
-      </div>
-    </section>
-  `;
-}
-
-function venturesSection() {
-  return `
-    <section class="section ventures" id="ventures" aria-labelledby="ventures-title">
-      ${sectionHeader(
-        "Ventures",
-        "A focused portfolio across managed IT, government technology, communications, support, and shared services.",
-        "Each company reflects a different market need, but the operating standard is consistent: practical strategy, clean execution, compliance awareness, and trusted relationships.",
-        "ventures-title"
-      )}
-      <div class="venture-flipbook reveal" data-venture-carousel>
-        <div class="flipbook-topline">
-          <span data-venture-count>01 / ${String(ventures.length).padStart(2, "0")}</span>
-          <div class="flipbook-controls" aria-label="Venture carousel controls">
-            <button type="button" aria-label="Previous venture" data-venture-prev>${iconChevronLeft()}</button>
-            <button type="button" aria-label="Next venture" data-venture-next>${iconArrow()}</button>
-          </div>
-        </div>
-        <div class="venture-viewport">
-          <div class="venture-track" data-venture-track>
-            ${ventures
-              .map(
-                (venture, index) => `
-                  <article class="venture-card" aria-label="${venture.name}" data-venture-slide="${index}">
-                    <div class="logo-placeholder" aria-hidden="true">${venture.name
-                      .split(" ")
-                      .map((word) => word[0])
-                      .join("")
-                      .slice(0, 3)}</div>
-                    <div class="venture-card-body">
-                      <div>
-                        <p class="card-kicker">${venture.focus}</p>
-                        <h3>${venture.name}</h3>
-                      </div>
-                      <p>${venture.description}</p>
-                      <div class="card-meta">
-                        <span>${venture.role}</span>
-                        <a href="${venture.link}" target="_blank" rel="noreferrer" aria-label="Visit ${venture.name}">Visit Site ${iconArrow()}</a>
-                      </div>
-                    </div>
-                  </article>
-                `
-              )
-              .join("")}
-          </div>
-        </div>
-        <div class="venture-dots" aria-label="Select venture">
-          ${ventures
-            .map(
-              (venture, index) => `
-                <button
-                  type="button"
-                  aria-label="Show ${venture.name}"
-                  aria-current="${index === 0 ? "true" : "false"}"
-                  data-venture-dot="${index}"
-                ></button>
               `
             )
             .join("")}
@@ -486,7 +274,7 @@ function footer() {
   `;
 }
 
-app.innerHTML = [hero(), about(), venturesSection(), speaking(), insightsSection(), contact(), footer()].join("");
+app.insertAdjacentHTML("beforeend", [about(), speaking(), insightsSection(), contact(), footer()].join(""));
 
 function initializeLunacal() {
   const calendar = document.querySelector("#my-lunacal-inline-quick-connect");
@@ -637,8 +425,8 @@ window.addEventListener("scroll", () => {
 function setActiveSection(hash, updateHistory = true) {
   if (!hash || hash === "#") return;
 
-  const target = document.querySelector(hash);
-  if (!target || !sections.includes(target)) return;
+  const route = hash === "#ventures" ? "#companies" : hash;
+  const target = sections.find((section) => "#" + section.id === route) || sections[0];
 
   document.body.classList.add("section-deck");
   sections.forEach((section) => {
@@ -648,7 +436,7 @@ function setActiveSection(hash, updateHistory = true) {
   });
 
   header.querySelectorAll('a[href^="#"]').forEach((link) => {
-    const isCurrent = link.getAttribute("href") === hash;
+    const isCurrent = link.getAttribute("href") === "#" + target.id;
     if (isCurrent) {
       link.setAttribute("aria-current", "page");
     } else {
@@ -658,11 +446,14 @@ function setActiveSection(hash, updateHistory = true) {
 
   window.scrollTo({
     top: 0,
-    behavior: "smooth"
+    behavior: "instant"
   });
 
   if (updateHistory) {
-    history.pushState(null, "", hash);
+    history.pushState(null, "", "#" + target.id);
+    const title = target.querySelector("h1, h2");
+    title.setAttribute("tabindex", "-1");
+    title.focus({ preventScroll: true });
   }
 }
 
@@ -712,31 +503,6 @@ document.querySelectorAll(".reveal").forEach((element) => {
 
   revealObserver.observe(element);
 });
-
-const ventureCarousel = document.querySelector("[data-venture-carousel]");
-
-if (ventureCarousel) {
-  const track = ventureCarousel.querySelector("[data-venture-track]");
-  const count = ventureCarousel.querySelector("[data-venture-count]");
-  const dots = [...ventureCarousel.querySelectorAll("[data-venture-dot]")];
-  const prev = ventureCarousel.querySelector("[data-venture-prev]");
-  const next = ventureCarousel.querySelector("[data-venture-next]");
-  let activeVenture = 0;
-
-  const updateVenture = (index) => {
-    activeVenture = (index + ventures.length) % ventures.length;
-    track.style.transform = `translateX(-${activeVenture * 100}%)`;
-    count.textContent = `${String(activeVenture + 1).padStart(2, "0")} / ${String(ventures.length).padStart(2, "0")}`;
-
-    dots.forEach((dot, dotIndex) => {
-      dot.setAttribute("aria-current", String(dotIndex === activeVenture));
-    });
-  };
-
-  prev.addEventListener("click", () => updateVenture(activeVenture - 1));
-  next.addEventListener("click", () => updateVenture(activeVenture + 1));
-  dots.forEach((dot, index) => dot.addEventListener("click", () => updateVenture(index)));
-}
 
 document.querySelector("[data-contact-form]").addEventListener("submit", async (event) => {
   event.preventDefault();

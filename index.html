@@ -15,7 +15,7 @@
     <title>James Markley | Technology Executive, Strategic Advisor, and Entrepreneur</title>
     <meta
       name="description"
-      content="James Markley is a technology executive, strategic advisor, and entrepreneur building ventures across managed IT, federal programs, compliance, VoIP, shared services, and operations."
+      content="James Markley builds technology companies in Tampa Bay. His work spans 30 years in IT, including 16 in government contracting."
     />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="author" content="James Markley" />
@@ -29,7 +29,7 @@
     <meta property="og:title" content="James Markley | Technology Executive" />
     <meta
       property="og:description"
-      content="Executive personal brand website for James Markley, built around technology operations, venture leadership, Rotary service, speaking, and business development."
+      content="James Markley builds technology companies in Tampa Bay. His work spans 30 years in IT, including 16 in government contracting."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://jamesmarkley.com" />
@@ -42,13 +42,13 @@
     <meta name="twitter:title" content="James Markley | Technology Executive" />
     <meta
       name="twitter:description"
-      content="Technology executive, strategic advisor, and entrepreneur building ventures across managed IT, federal programs, compliance, VoIP, shared services, and operations."
+      content="James Markley builds technology companies in Tampa Bay. His work spans 30 years in IT, including 16 in government contracting."
     />
     <meta name="twitter:image" content="https://jamesmarkley.com/assets/james-markley-headshot.png" />
     <meta name="twitter:image:alt" content="James Markley professional headshot" />
     <link rel="canonical" href="https://jamesmarkley.com" />
     <link rel="preload" href="./assets/james-markley-headshot.png" as="image" />
-    <link rel="stylesheet" href="./src/styles.css" />
+    <link rel="stylesheet" href="./src/styles.css?v=20261218" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -69,8 +69,8 @@
             "@id": "https://jamesmarkley.com/#profile",
             "url": "https://jamesmarkley.com/",
             "name": "James Markley | Technology Executive",
-            "description": "James Markley is a technology executive, strategic advisor, and entrepreneur building ventures across managed IT, federal programs, compliance, VoIP, shared services, and operations.",
-            "dateModified": "2026-05-15",
+            "description": "James Markley builds technology companies in Tampa Bay. His work spans 30 years in IT, including 16 in government contracting.",
+            "dateModified": "2026-12-18",
             "about": {
               "@id": "https://jamesmarkley.com/#person"
             },
@@ -93,7 +93,9 @@
               "addressRegion": "FL",
               "addressCountry": "US"
             },
-            "sameAs": ["https://www.linkedin.com/in/jamesmarkley"],
+            "sameAs": [
+              "https://www.linkedin.com/in/jamesmarkley"
+            ],
             "knowsAbout": [
               "Managed IT Services",
               "Federal Programs",
@@ -110,27 +112,34 @@
             "worksFor": [
               {
                 "@type": "Organization",
-                "name": "Virtumarc"
+                "name": "Virtumarc",
+                "url": "https://virtumarc.com/"
               },
               {
                 "@type": "Organization",
-                "name": "Virtumarc Government"
+                "name": "Castilix",
+                "url": "https://castilix.com/",
+                "legalName": "Virtumarc Government, Inc."
               },
               {
                 "@type": "Organization",
-                "name": "Atlas Voice Systems"
+                "name": "Atlas Voice Systems",
+                "url": "https://atlasvoicesystems.com/"
               },
               {
                 "@type": "Organization",
-                "name": "My Virtual Hero"
+                "name": "My Virtual Hero",
+                "url": "https://myvirtualhero.com/",
+                "brand": {
+                  "@type": "Brand",
+                  "name": "Bayanbo",
+                  "url": "https://bayanbo.com/"
+                }
               },
               {
                 "@type": "Organization",
-                "name": "Epolita"
-              },
-              {
-                "@type": "Organization",
-                "name": "GDX Development"
+                "name": "Epolita",
+                "url": "https://epolita.com/"
               }
             ]
           }
@@ -163,26 +172,91 @@
         <nav class="site-nav" id="site-nav" data-nav>
           <a href="#home">Home</a>
           <a href="#about">About</a>
-          <a href="#ventures">Ventures</a>
+          <a href="#companies">Companies</a>
           <a href="#speaking">Speaking</a>
           <a href="#insights">Insights</a>
           <a class="nav-cta" href="#contact">Meet James</a>
         </nav>
       </header>
 
-      <main id="app"></main>
-      <noscript>
-        <section class="section">
-          <h1>James Markley</h1>
-          <p>Technology Executive, Strategic Advisor, and Entrepreneur</p>
-          <p>
-            James Markley builds, scales, and positions technology companies across managed IT,
-            federal programs, compliance, VoIP, shared services, and operations.
-          </p>
+      <main id="app">
+        <section class="section profile-home" id="home" aria-labelledby="home-title">
+          <div class="profile-intro">
+            <div class="profile-copy">
+              <p class="profile-label">Technology executive &amp; advisor</p>
+              <h1 id="home-title">James <span>Markley</span></h1>
+              <p class="profile-statement">I build technology companies and lead the teams that run them.</p>
+              <div class="profile-actions">
+                <a class="button primary" href="#contact">Schedule a conversation</a>
+                <a class="text-link" href="#companies">Explore the companies</a>
+              </div>
+            </div>
+            <figure class="profile-photo">
+              <img src="./assets/james-markley-headshot.png" alt="Portrait of James Markley" width="1536" height="1024" fetchpriority="high">
+              <figcaption>Tampa Bay, Florida</figcaption>
+            </figure>
+          </div>
+          <dl class="experience-strip" aria-label="Career highlights">
+            <div><dt>Information technology</dt><dd>30 years</dd></div>
+            <div><dt>Government contracting</dt><dd>16 years</dd></div>
+            <div><dt>City commissioner, San Antonio, FL</dt><dd>2 terms</dd></div>
+          </dl>
         </section>
-      </noscript>
+        <section class="section company-directory" id="companies" aria-labelledby="companies-title">
+          <header class="directory-intro">
+            <h2 id="companies-title">Companies</h2>
+            <p>My work brings together technology services, workforce support, and the shared operations behind them.</p>
+          </header>
+          <section class="company-group">
+            <h3>Technology and communications</h3>
+            <ul class="company-list">
+              <li>
+                <h4><a href="https://virtumarc.com/">Virtumarc</a></h4>
+                <p class="company-role">Co-founder and CEO</p>
+                <p>Managed IT, cybersecurity, and technology consulting for businesses.</p>
+              </li>
+              <li>
+                <h4><a href="https://castilix.com/">Castilix</a></h4>
+                <p class="company-role">Founder</p>
+                <p>Secure cloud workspaces, IT operations, and compliance readiness for defense contractors. Castilix is the trade name of Virtumarc Government, Inc.</p>
+              </li>
+              <li>
+                <h4><a href="https://atlasvoicesystems.com/">Atlas Voice Systems</a></h4>
+                <p class="company-role">Founder and managing member</p>
+                <p>Cloud phone systems, business texting, and call routing for Tampa Bay businesses.</p>
+              </li>
+            </ul>
+          </section>
+          <section class="company-group">
+            <h3>Workforce and outsourcing</h3>
+            <ul class="company-list">
+              <li>
+                <h4><a href="https://myvirtualhero.com/">My Virtual Hero</a></h4>
+                <p class="company-role">Co-founder and managing director</p>
+                <p>Dedicated Philippines-based assistants for business owners who want to direct the work themselves.</p>
+              </li>
+              <li>
+                <h4><a href="https://bayanbo.com/">Bayanbo</a></h4>
+                <p class="company-role">A brand of My Virtual Hero</p>
+                <p>U.S.-managed outsourcing for companies that want a team to run a recurring process, supervise the work, and report on results.</p>
+              </li>
+            </ul>
+          </section>
+          <section class="company-group">
+            <h3>Shared services</h3>
+            <ul class="company-list">
+              <li>
+                <h4><a href="https://epolita.com/">Epolita</a></h4>
+                <p class="company-role">Co-founder and managing member</p>
+                <p>Finance, marketing, people operations, and business systems for the companies in this portfolio.</p>
+              </li>
+            </ul>
+          </section>
+        </section>
+        <noscript><section class="section" id="contact"><h2>Contact James</h2><a class="text-link" href="mailto:hello@jamesmarkley.com">Email James</a></section></noscript>
+      </main>
     </div>
 
-    <script defer src="./src/main.js"></script>
+    <script defer src="./src/main.js?v=20261218"></script>
   </body>
 </html>
