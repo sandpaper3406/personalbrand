@@ -1,96 +1,5 @@
 const app = document.querySelector("#app");
 
-function iconArrow() {
-  return `
-    <svg aria-hidden="true" viewBox="0 0 24 24" class="icon">
-      <path d="M5 12h13"></path>
-      <path d="m13 6 6 6-6 6"></path>
-    </svg>
-  `;
-}
-
-function sectionHeader(eyebrow, title, body, titleId) {
-  return `
-    <div class="section-header reveal">
-      <span class="eyebrow">${eyebrow}</span>
-      <h2 id="${titleId}">${title}</h2>
-      <p>${body}</p>
-    </div>
-  `;
-}
-
-function contact() {
-  return `
-    <section class="section contact" id="contact" aria-labelledby="contact-title">
-      ${sectionHeader(
-        "Contact / Schedule",
-        "Start with a clear next conversation.",
-        "For advisory work, speaking, partnerships, venture conversations, or professional introductions.",
-        "contact-title"
-      )}
-      <div class="contact-layout">
-        <div class="schedule-panel reveal">
-          <span class="card-kicker">Scheduling</span>
-          <h3>Schedule a Meeting</h3>
-          <p>
-            Choose a quick connect time that works for advisory, speaking, partnership, or venture
-            conversations.
-          </p>
-          <div class="lunacal-inline" aria-label="Lunacal scheduling calendar">
-            <div id="my-lunacal-inline-quick-connect"></div>
-          </div>
-        </div>
-        <form
-          class="contact-form reveal"
-          name="contact"
-          method="post"
-          action="https://formspree.io/f/mjgzyebd"
-          data-contact-form
-        >
-          <div class="contact-card-intro">
-            <span class="card-kicker">Information</span>
-            <h3>Reach Out</h3>
-            <p>
-              Send a note for speaking, advisory, partnership, media, or professional introduction
-              requests.
-            </p>
-          </div>
-          <input type="hidden" name="_subject" value="New jamesmarkley.com inquiry" />
-          <input type="hidden" name="_replyto" data-reply-to />
-          <label>
-            Name
-            <input type="text" name="name" autocomplete="name" placeholder="Your name" required />
-          </label>
-          <label>
-            Email
-            <input type="email" name="email" autocomplete="email" placeholder="you@example.com" required />
-          </label>
-          <label>
-            Reason for reaching out
-            <select name="reason">
-              <option>Advisory conversation</option>
-              <option>Speaking inquiry</option>
-              <option>Partnership or venture discussion</option>
-              <option>Professional introduction</option>
-            </select>
-          </label>
-          <label>
-            Message
-            <textarea name="message" rows="5" placeholder="A few details about the opportunity" required></textarea>
-          </label>
-          <button class="button primary" type="submit">Send Inquiry ${iconArrow()}</button>
-          <p class="form-status" data-form-status role="status" aria-live="polite"></p>
-          <div class="social-links" aria-label="Social links">
-            <a href="https://www.linkedin.com/in/jamesmarkley" target="_blank" rel="noreferrer">LinkedIn</a>
-            <a href="https://www.facebook.com/jamesmarkleyofficial" target="_blank" rel="noreferrer">Facebook</a>
-            <a href="mailto:hello@jamesmarkley.com">Email</a>
-          </div>
-        </form>
-      </div>
-    </section>
-  `;
-}
-
 function footer() {
   return `
     <footer class="site-footer">
@@ -100,11 +9,20 @@ function footer() {
   `;
 }
 
-app.insertAdjacentHTML("beforeend", [contact(), footer()].join(""));
+app.insertAdjacentHTML("beforeend", footer());
 
 function initializeLunacal() {
   const calendar = document.querySelector("#my-lunacal-inline-quick-connect");
   if (!calendar) return;
+
+  const labelFrame = new MutationObserver(() => {
+    const frame = calendar.querySelector("iframe");
+    if (frame) {
+      frame.title = "Schedule a 15-minute Quick Connect with James Markley";
+      labelFrame.disconnect();
+    }
+  });
+  labelFrame.observe(calendar, { childList: true, subtree: true });
 
   (function (L, U, N) {
     const push = (api, args) => api.q.push(args);
@@ -156,11 +74,6 @@ function initializeLunacal() {
     elementOrSelector: "#my-lunacal-inline-quick-connect",
     config: { layout: "" },
     calLink: "jamesmarkley/quick-connect"
-  });
-  Lunacal.ns["quick-connect"]("preload", {
-    calLink: "jamesmarkley/quick-connect",
-    type: "inline",
-    options: { prerenderIframe: true }
   });
   Lunacal.ns["quick-connect"]("ui", {
     theme: "dark",
@@ -222,7 +135,7 @@ function initializeLunacal() {
   });
 }
 
-initializeLunacal();
+let calendarInitialized = false;
 
 const header = document.querySelector("[data-header]");
 const navToggle = document.querySelector("[data-nav-toggle]");
@@ -251,7 +164,8 @@ window.addEventListener("scroll", () => {
 function setActiveSection(hash, updateHistory = true) {
   if (!hash || hash === "#") return;
 
-  const route = hash === "#ventures" ? "#companies" : hash;
+  const contactAnchor = ["#schedule", "#inquiry"].includes(hash) ? document.getElementById(hash.slice(1)) : null;
+  const route = contactAnchor ? "#contact" : hash === "#ventures" ? "#companies" : hash;
   const target = sections.find((section) => "#" + section.id === route) || sections[0];
 
   document.body.classList.add("section-deck");
@@ -270,14 +184,20 @@ function setActiveSection(hash, updateHistory = true) {
     }
   });
 
-  window.scrollTo({
-    top: 0,
-    behavior: "instant"
-  });
+  if (target.id === "contact" && !calendarInitialized) {
+    initializeLunacal();
+    calendarInitialized = true;
+  }
+
+  if (contactAnchor) {
+    contactAnchor.scrollIntoView({ behavior: "instant", block: "start" });
+  } else {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
 
   if (updateHistory) {
-    history.pushState(null, "", "#" + target.id);
-    const title = target.querySelector("h1, h2");
+    history.pushState(null, "", contactAnchor ? hash : "#" + target.id);
+    const title = (contactAnchor || target).querySelector("h1, h2, h3");
     title.setAttribute("tabindex", "-1");
     title.focus({ preventScroll: true });
   }
@@ -308,37 +228,13 @@ window.addEventListener("popstate", () => {
   setActiveSection(window.location.hash || "#home", false);
 });
 
-const revealObserver = new IntersectionObserver(
-  (entries) => {
-    for (const entry of entries) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("is-visible");
-        revealObserver.unobserve(entry.target);
-      }
-    }
-  },
-  {
-    rootMargin: "0px 0px -6% 0px",
-    threshold: 0.04
-  }
-);
-
-document.querySelectorAll(".reveal").forEach((element) => {
-  const rect = element.getBoundingClientRect();
-  if (rect.top < window.innerHeight * 0.9) {
-    element.classList.add("is-visible");
-    return;
-  }
-
-  revealObserver.observe(element);
-});
-
 document.querySelector("[data-contact-form]").addEventListener("submit", async (event) => {
   event.preventDefault();
 
   const form = event.currentTarget;
   const button = form.querySelector("button");
   const status = form.querySelector("[data-form-status]");
+  if (button.disabled) return;
   const email = form.querySelector('input[name="email"]');
   const replyTo = form.querySelector("[data-reply-to]");
 
@@ -349,7 +245,7 @@ document.querySelector("[data-contact-form]").addEventListener("submit", async (
   const formData = new FormData(form);
 
   button.disabled = true;
-  button.textContent = "Sending...";
+  button.textContent = "Sending…";
   status.className = "form-status";
   status.textContent = "";
 
@@ -379,13 +275,10 @@ document.querySelector("[data-contact-form]").addEventListener("submit", async (
     status.classList.add("is-success");
     status.textContent = "Thanks. Your inquiry has been sent.";
   } catch (error) {
-    console.error("Contact form submission failed:", error);
     status.classList.add("is-error");
-    status.textContent = error.message
-      ? `Formspree could not send that message: ${error.message}`
-      : "Something went wrong. Please email hello@jamesmarkley.com directly.";
+    status.textContent = "Your inquiry could not be sent. " + error.message + " You can also email hello@jamesmarkley.com.";
   } finally {
     button.disabled = false;
-    button.innerHTML = `Send Inquiry ${iconArrow()}`;
+    button.textContent = "Send inquiry";
   }
 });

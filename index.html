@@ -48,7 +48,7 @@
     <meta name="twitter:image:alt" content="James Markley professional headshot" />
     <link rel="canonical" href="https://jamesmarkley.com" />
     <link rel="preload" href="./assets/james-markley-headshot.png" as="image" />
-    <link rel="stylesheet" href="./src/styles.css?v=0871818b6ba5" />
+    <link rel="stylesheet" href="./src/styles.css?v=a6e9806459aa" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -306,7 +306,7 @@
           </article>
           <div class="event-inquiry">
             <p>Organizing an event? Include your audience, date, and the question you’d like the room to explore.</p>
-            <a class="button primary" href="#contact" data-speaking-inquiry>Invite James to speak</a>
+            <a class="button primary" href="#inquiry" data-speaking-inquiry>Invite James to speak</a>
           </div>
         </section>
         <section class="section editorial-view" id="insights" aria-labelledby="insights-title">
@@ -326,10 +326,57 @@
             </div>
           </article>
         </section>
-        <noscript><section class="section" id="contact"><h2>Contact James</h2><a class="text-link" href="mailto:hello@jamesmarkley.com">Email James</a></section></noscript>
+        <section class="section editorial-view" id="contact" aria-labelledby="contact-title">
+          <header class="directory-intro">
+            <h2 id="contact-title">Contact</h2>
+            <p><a class="text-link" href="#schedule">Choose a time to talk</a> or <a class="text-link" href="#inquiry">send me a note</a> about advisory work, a speaking invitation, or a partnership.</p>
+          </header>
+          <div class="contact-layout">
+            <section class="schedule-panel" id="schedule" aria-labelledby="schedule-title">
+              <h3 id="schedule-title">Schedule a conversation</h3>
+              <p>Quick Connect is a 15-minute meeting. Choose a date and time below to get started.</p>
+              <div class="lunacal-inline">
+                <div id="my-lunacal-inline-quick-connect"></div>
+              </div>
+              <a class="text-link" href="https://app.lunacal.ai/jamesmarkley/quick-connect">Open the full calendar</a>
+            </section>
+            <section id="inquiry" aria-labelledby="inquiry-title">
+              <h3 id="inquiry-title">Send an inquiry</h3>
+              <p>Tell me what you have in mind and how I can help.</p>
+              <form class="contact-form" name="contact" method="post" action="https://formspree.io/f/mjgzyebd" data-contact-form aria-labelledby="inquiry-title">
+                <input type="hidden" name="_subject" value="New jamesmarkley.com inquiry">
+                <input type="hidden" name="_replyto" data-reply-to>
+                <label>Your name
+                  <input name="name" autocomplete="name" required>
+                </label>
+                <label>Email address
+                  <input name="email" type="email" autocomplete="email" required>
+                </label>
+                <label>Reason for reaching out
+                  <select name="reason">
+                    <option>Advisory conversation</option>
+                    <option>Speaking inquiry</option>
+                    <option>Partnership or venture discussion</option>
+                    <option>Professional introduction</option>
+                  </select>
+                </label>
+                <label>Message
+                  <textarea name="message" rows="5" required></textarea>
+                </label>
+                <button class="button primary" type="submit">Send inquiry</button>
+                <p class="form-status" data-form-status role="status" aria-live="polite"></p>
+              </form>
+            </section>
+          </div>
+          <div class="direct-contact">
+            <a class="text-link" href="mailto:hello@jamesmarkley.com">hello@jamesmarkley.com</a>
+            <div><a class="text-link" href="https://www.linkedin.com/in/jamesmarkley" target="_blank" rel="noreferrer">LinkedIn</a>
+              <a class="text-link" href="https://www.facebook.com/jamesmarkleyofficial" target="_blank" rel="noreferrer">Facebook</a></div>
+          </div>
+        </section>
       </main>
     </div>
 
-    <script defer src="./src/main.js?v=176b2579c725"></script>
+    <script defer src="./src/main.js?v=719eefd1b545"></script>
   </body>
 </html>
