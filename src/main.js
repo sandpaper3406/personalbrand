@@ -1,59 +1,3 @@
-const journey = [
-  {
-    year: "Operator",
-    title: "Built around execution and transferability",
-    body: "James structures companies to scale cleanly: standardized offerings, disciplined pricing, focused technology stacks, and teams that can execute without dependency on ownership."
-  },
-  {
-    year: "Growth",
-    title: "Commercial and government environments",
-    body: "His work spans managed services, federal programs, compliance-driven delivery, communications, and advisory roles where risk, revenue quality, and operational maturity matter."
-  },
-  {
-    year: "Service",
-    title: "Leadership beyond the company",
-    body: "James has served as a two-term City Commissioner and held Rotary leadership roles including Rotary District 6950 Public Image Chair, club president, S4TL board member, and Rotarian of the Year."
-  }
-];
-
-const topics = [
-  "Technology Operations",
-  "Leadership",
-  "Entrepreneurship",
-  "Cybersecurity",
-  "Managed Services",
-  "Government Technology",
-  "Team Building",
-  "Acquisition Readiness",
-  "Service Leadership"
-];
-
-const leadershipProof = [
-  "Two-term City Commissioner, City of San Antonio, FL",
-  "Rotary District 6950 Public Image Chair",
-  "Seminar for Tomorrow's Leaders Board Member",
-  "Past President, Rotary Club of San Antonio (FL)",
-  "President, Rotary Club of San Antonio (FL) Fund"
-];
-
-const insights = [
-  {
-    label: "Operating Note",
-    title: "Clean companies are easier to scale, operate, and transfer.",
-    body: "A short-form essay series for leaders thinking about service maturity, EBITDA growth, buyer readiness, and the operating habits that create durable enterprise value."
-  },
-  {
-    label: "Field Briefing",
-    title: "Compliance is an operating model, not a checkbox.",
-    body: "Practical guidance on NIST, CMMC, SOC 2, federal programs, managed services, and the delivery discipline that separates vendors from serious partners."
-  },
-  {
-    label: "Leadership Lens",
-    title: "Service leadership scales when structure supports it.",
-    body: "Reflections on Rotary, civic leadership, youth development, and building organizations where people can connect professional capability to meaningful impact."
-  }
-];
-
 const app = document.querySelector("#app");
 
 function iconArrow() {
@@ -72,124 +16,6 @@ function sectionHeader(eyebrow, title, body, titleId) {
       <h2 id="${titleId}">${title}</h2>
       <p>${body}</p>
     </div>
-  `;
-}
-
-function about() {
-  return `
-    <section class="section about" id="about" aria-labelledby="about-title">
-      ${sectionHeader(
-        "About",
-        "Executive leadership with real operational depth.",
-        "James works across technology strategy, managed services, federal programs, compliance, operations, business development, and entrepreneurship.",
-        "about-title"
-      )}
-      <div class="about-layout">
-        <div class="bio-panel reveal">
-          <p>
-            James Markley is a technology and business operator based in the Greater Tampa Bay Area.
-            He builds, scales, and positions technology companies for long-term enterprise value,
-            acquisition readiness, and durable operating performance.
-          </p>
-          <p>
-            His work combines executive strategy with a hands-on understanding of service delivery,
-            infrastructure, cybersecurity, compliance frameworks, customer relationships, financial
-            performance, and the operating systems that help companies scale without losing trust.
-          </p>
-          <p>
-            As founder of Castilix, James draws on experience in secure communications and federal IT.
-            In 2021, at Data-Tech, he led IT integration and compliance management during a federal
-            assessment that found 108 of 110 NIST SP 800-171 requirements met.
-            <a class="text-link" href="https://castilix.com/about/james-markley/">Read his Castilix founder profile</a>.
-          </p>
-        </div>
-        <div class="journey reveal">
-          ${journey
-            .map(
-              (item) => `
-                <article class="journey-item">
-                  <span>${item.year}</span>
-                  <div>
-                    <h3>${item.title}</h3>
-                    <p>${item.body}</p>
-                  </div>
-                </article>
-              `
-            )
-            .join("")}
-        </div>
-      </div>
-    </section>
-  `;
-}
-
-function speaking() {
-  return `
-    <section class="section speaking" id="speaking" aria-labelledby="speaking-title">
-      <div class="speaking-layout">
-        <div class="speaking-header reveal">
-          <span class="eyebrow">Speaking & Leadership</span>
-          <h2 id="speaking-title">Technology leadership for rooms where execution matters.</h2>
-        </div>
-        <div class="speaking-content">
-          <div class="speaking-copy reveal">
-          <p>
-            James is positioned for executive briefings, association events, leadership forums, Rotary
-            programs, business groups, and community conversations where audiences need practical
-            perspective instead of recycled talking points.
-          </p>
-          <p>
-            His leadership spans company building, government technology, civic office, district-level
-            Rotary communications, youth leadership programming, and community service. The throughline
-            is structure: helping teams, clubs, and organizations become healthier, clearer, and more
-            capable of sustained impact.
-          </p>
-          <a class="button primary" href="#contact">Speaking Inquiry ${iconArrow()}</a>
-          </div>
-          <div class="leadership-stack reveal">
-            <div class="topic-cloud" aria-label="Speaking topics">
-              ${topics.map((topic) => `<span>${topic}</span>`).join("")}
-            </div>
-            <div class="leadership-proof" aria-label="Leadership credentials">
-              ${leadershipProof.map((item) => `<p>${item}</p>`).join("")}
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  `;
-}
-
-function insightsSection() {
-  return `
-    <section class="section insights" id="insights" aria-labelledby="insights-title">
-      <div class="insights-layout">
-        <div class="insights-intro reveal">
-          <span class="eyebrow">Insights</span>
-          <h2 id="insights-title">Signals for leaders building durable technology operations.</h2>
-          <p>
-            A future home for essays, field notes, interviews, and practical guidance drawn from
-            company building and advisory work.
-          </p>
-        </div>
-        <div class="insight-stack">
-          ${insights
-            .map(
-              (item) => `
-                <article class="insight-card reveal">
-                  <div class="insight-card-topline">
-                    <span>${item.label}</span>
-                    <small>Coming Soon</small>
-                  </div>
-                  <h3>${item.title}</h3>
-                  <p>${item.body}</p>
-                </article>
-              `
-            )
-            .join("")}
-        </div>
-      </div>
-    </section>
   `;
 }
 
@@ -274,7 +100,7 @@ function footer() {
   `;
 }
 
-app.insertAdjacentHTML("beforeend", [about(), speaking(), insightsSection(), contact(), footer()].join(""));
+app.insertAdjacentHTML("beforeend", [contact(), footer()].join(""));
 
 function initializeLunacal() {
   const calendar = document.querySelector("#my-lunacal-inline-quick-connect");
@@ -468,6 +294,9 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
 
     if (hash && document.querySelector(hash)) {
       event.preventDefault();
+      if (link.hasAttribute("data-speaking-inquiry")) {
+        document.querySelector('.contact-form select[name="reason"]').value = "Speaking inquiry";
+      }
       setActiveSection(hash);
     }
   });
