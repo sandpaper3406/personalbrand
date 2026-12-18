@@ -135,27 +135,43 @@ function initializeLunacal() {
   });
 }
 
-let calendarInitialized = false;
+const calendarMount = document.querySelector("#my-lunacal-inline-quick-connect");
+const calendarObserver = new IntersectionObserver((entries) => {
+  if (entries.some((entry) => entry.isIntersecting && entry.intersectionRatio >= 0.15)) {
+    calendarObserver.disconnect();
+    initializeLunacal();
+  }
+}, { threshold: 0.15 });
+calendarObserver.observe(calendarMount);
+const homeTitle = document.title;
 
 const header = document.querySelector("[data-header]");
 const navToggle = document.querySelector("[data-nav-toggle]");
 const nav = document.querySelector("[data-nav]");
 const sections = [...document.querySelectorAll("#app > .section")];
 
-navToggle.addEventListener("click", () => {
-  const isOpen = navToggle.getAttribute("aria-expanded") === "true";
-  navToggle.setAttribute("aria-expanded", String(!isOpen));
-  navToggle.setAttribute("aria-label", isOpen ? "Open navigation" : "Close navigation");
-  nav.classList.toggle("is-open", !isOpen);
-});
+function setMenuOpen(open) {
+  navToggle.setAttribute("aria-expanded", String(open));
+  navToggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+  nav.classList.toggle("is-open", open);
+}
 
-nav.addEventListener("click", (event) => {
-  if (event.target instanceof HTMLAnchorElement) {
-    navToggle.setAttribute("aria-expanded", "false");
-    navToggle.setAttribute("aria-label", "Open navigation");
-    nav.classList.remove("is-open");
+navToggle.addEventListener("click", () => setMenuOpen(!nav.classList.contains("is-open")));
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && nav.classList.contains("is-open")) {
+    setMenuOpen(false);
+    navToggle.focus();
   }
 });
+
+function dismissMenuOutside(event) {
+  if (nav.classList.contains("is-open") && !header.contains(event.target)) setMenuOpen(false);
+}
+
+document.addEventListener("pointerdown", dismissMenuOutside);
+document.addEventListener("focusin", dismissMenuOutside);
+window.matchMedia("(max-width: 980px)").addEventListener("change", () => setMenuOpen(false));
 
 window.addEventListener("scroll", () => {
   header.classList.toggle("is-scrolled", window.scrollY > 18);
@@ -168,6 +184,14 @@ function setActiveSection(hash, updateHistory = true) {
   const route = contactAnchor ? "#contact" : hash === "#ventures" ? "#companies" : hash;
   const target = sections.find((section) => "#" + section.id === route) || sections[0];
 
+  const destination = contactAnchor || target;
+  const title = destination.querySelector("h1, h2, h3");
+  const destinationHash = "#" + destination.id;
+  if (updateHistory && (location.hash || "#home") !== destinationHash) {
+    history.pushState(null, "", destinationHash);
+  }
+  document.title = target.id === "home" ? homeTitle : title.textContent.trim() + " | James Markley";
+  setMenuOpen(false);
   document.body.classList.add("section-deck");
   sections.forEach((section) => {
     const isActive = section === target;
@@ -175,7 +199,7 @@ function setActiveSection(hash, updateHistory = true) {
     section.toggleAttribute("hidden", !isActive);
   });
 
-  header.querySelectorAll('a[href^="#"]').forEach((link) => {
+  nav.querySelectorAll('a[href^="#"]').forEach((link) => {
     const isCurrent = link.getAttribute("href") === "#" + target.id;
     if (isCurrent) {
       link.setAttribute("aria-current", "page");
@@ -184,11 +208,6 @@ function setActiveSection(hash, updateHistory = true) {
     }
   });
 
-  if (target.id === "contact" && !calendarInitialized) {
-    initializeLunacal();
-    calendarInitialized = true;
-  }
-
   if (contactAnchor) {
     contactAnchor.scrollIntoView({ behavior: "instant", block: "start" });
   } else {
@@ -196,8 +215,6 @@ function setActiveSection(hash, updateHistory = true) {
   }
 
   if (updateHistory) {
-    history.pushState(null, "", contactAnchor ? hash : "#" + target.id);
-    const title = (contactAnchor || target).querySelector("h1, h2, h3");
     title.setAttribute("tabindex", "-1");
     title.focus({ preventScroll: true });
   }
@@ -205,6 +222,7 @@ function setActiveSection(hash, updateHistory = true) {
 
 document.querySelectorAll('a[href^="#"]').forEach((link) => {
   link.addEventListener("click", (event) => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const hash = link.getAttribute("href");
 
     if (hash === "#") {

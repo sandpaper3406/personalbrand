@@ -214,7 +214,6 @@ body.section-deck #app > .section {
 
 body.section-deck #app > .section.is-active {
   display: block;
-  animation: section-enter 420ms ease both;
 }
 
 body.section-deck .site-footer {
@@ -370,8 +369,9 @@ p {
   margin: 1.4rem 0 1rem;
 }
 
-.lunacal-inline > div:not(:empty) {
-  min-height: 320px;
+/* Reserve the calendar's space before the provider loads, including on direct form links. */
+.section-deck .lunacal-inline > div {
+  min-height: clamp(520px, 68vw, 650px);
 }
 
 .contact-form {
@@ -491,18 +491,6 @@ textarea:focus {
   transform: translateY(0);
 }
 
-@keyframes section-enter {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -529,6 +517,9 @@ textarea:focus {
     right: 0;
     display: grid;
     width: min(320px, calc(100vw - 28px));
+    max-height: calc(100dvh - 100% - 16px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
     border-radius: 14px;
     padding: 0.5rem;
     opacity: 0;
